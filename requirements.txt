@@ -1,0 +1,7 @@
+# 桥接服务（管理员权限运行，Windows）
+rapidocr_onnxruntime
+pywin32
+pillow
+numpy
+# 录屏（可选）
+pyaudiowpatch

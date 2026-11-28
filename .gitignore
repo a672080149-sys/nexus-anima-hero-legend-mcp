@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+bridge/.token
+bridge/shots/
+bridge/portraits/
+bridge/*.url
+runs/
+*.mkv
+*.wav
+*.mp4
