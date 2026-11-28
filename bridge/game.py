@@ -252,6 +252,9 @@ def buy(*keys):
     st = state(lives=False)
     if st["page"] not in ("shop", "premium_shop"):
         return {"ok": False, "error": f"不在商店（{st['page']}）"}
+    # 补给品（左侧战利品光球）先捡：里面常有演技币，后捡的话这轮商店用不上（用户提醒）
+    if pickup():
+        st = state(lives=False)
     y = 227 if st["page"] == "shop" else 295
     done, failed, targets = [], [], []
     used = set()
@@ -482,7 +485,7 @@ def start_run():
 
 
 def settle(go_on=False):
-    """挑战成功页：go_on=False 结算离开并一路点回首页；True 继续挑战。"""
+    """挑战成功页：go_on=False 结算离开并一路点回首页；True 继续挑战。用户偏好：常规十二轮打完后选继续挑战。"""
     if go_on:
         call("tap_text", {"text": "继续挑战", "wait": 2})
         note("选择继续挑战", "act")
